@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Temperature Converter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #620203 0%, #af5f66 40%, #190304 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.4rem;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      color: #d38a8c;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .card {
+      background: rgba(178, 88, 88, 0.07);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    label {
+      display: block;
+      color: #090000;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border 0.25s, background 0.25s;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: #928d93;
+      background: rgba(168, 85, 247, 0.12);
+    }
+
+    input[type="number"]::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    select option {
+      background: #2d1065;
+      color: #fff;
+    }
+
+    .convert-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #080e02, #690303);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-bottom: 2rem;
+    }
+
+    .convert-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(36, 38, 112, 0.45);
+    }
+
+    .convert-btn:active {
+      transform: scale(0.98);
+    }
+
+    .results {
+      display: none;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    .results-title {
+      color: #0e0901;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .result-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1rem 0.75rem;
+      text-align: center;
+    }
+
+    .result-card.active {
+      background: rgba(3, 37, 99, 0.2);
+      border-color: #6e0404;
+    }
+
+    .result-card .unit-name {
+      font-size: 0.75rem;
+      color: #130501;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .result-card .unit-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .result-card .unit-symbol {
+      font-size: 0.8rem;
+      color: #cbd202;
+      margin-top: 2px;
+    }
+
+    .formula-box {
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      border-left: 3px solid #390206;
+    }
+
+    .formula-label {
+      font-size: 0.72rem;
+      color: #380f05;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .formula-box p {
+      font-size: 0.8rem;
+      color: #dad6d0;
+      line-height: 1.9;
+      font-family: 'Courier New', monospace;
+      white-space: pre;
+    }
+
+    .error-msg {
+      color: #1b0101;
+      font-size: 0.82rem;
+      text-align: center;
+      margin-top: -1rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    footer {
+      color: rgba(255,255,255,0.25);
+      font-size: 0.75rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌡️ Temperature Converter</h1>
+  <p class="subtitle">Convert between Celsius, Fahrenheit & Kelvin instantly</p>
+
+  <div class="card">
+
+    <label for="tempValue">Temperature Value</label>
+    <input type="number" id="tempValue" placeholder="e.g. 25" step="any" />
+
+    <label for="tempUnit">Select Unit</label>
+    <select id="tempUnit">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <p class="error-msg" id="errorMsg"> ❌ Please enter a valid temperature value.</p>
+
+    <button class="convert-btn" onclick="convert()">Convert Temperature</button>
+
+    <div class="results" id="results">
+      <p class="results-title">Converted Values</p>
+      <div class="result-cards">
+        <div class="result-card" id="card-C">
+          <div class="unit-name">Celsius</div>
+          <div class="unit-value" id="val-C">—</div>
+          <div class="unit-symbol">°C</div>
+        </div>
+        <div class="result-card" id="card-F">
+          <div class="unit-name">Fahrenheit</div>
+          <div class="unit-value" id="val-F">—</div>
+          <div class="unit-symbol">°F</div>
+        </div>
+        <div class="result-card" id="card-K">
+          <div class="unit-name">Kelvin</div>
+          <div class="unit-value" id="val-K">—</div>
+          <div class="unit-symbol">K</div>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Formulas used</div>
+        <p id="formulaText"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Task-01 · SkillCraft Technology Internship</footer>
+
+  <script>
+    function convert() {
+      const input = document.getElementById('tempValue').value;
+      const unit  = document.getElementById('tempUnit').value;
+      const error = document.getElementById('errorMsg');
+      const results = document.getElementById('results');
+
+      if (input === '' || isNaN(input)) {
+        error.style.display = 'block';
+        results.classList.remove('show');
+        return;
+      }
+      error.style.display = 'none';
+
+      const value = parseFloat(input);
+      let C, F, K;
+
+      if (unit === 'C') {
+        C = value;
+        F = (C * 9/5) + 32;
+        K = C + 273.15;
+      } else if (unit === 'F') {
+        F = value;
+        C = (F - 32) * 5/9;
+        K = C + 273.15;
+      } else {
+        K = value;
+        C = K - 273.15;
+        F = (C * 9/5) + 32;
+      }
+
+      document.getElementById('val-C').textContent = C.toFixed(2);
+      document.getElementById('val-F').textContent = F.toFixed(2);
+      document.getElementById('val-K').textContent = K.toFixed(2);
+
+      ['C','F','K'].forEach(u => {
+        document.getElementById('card-' + u).classList.toggle('active', u === unit);
+      });
+
+      let formula = '';
+      if (unit === 'C') {
+        formula = `°F = (${value} × 9/5) + 32 = ${F.toFixed(2)}\nK  = ${value} + 273.15 = ${K.toFixed(2)}`;
+      } else if (unit === 'F') {
+        formula = `°C = (${value} − 32) × 5/9 = ${C.toFixed(2)}\nK  = ${C.toFixed(2)} + 273.15 = ${K.toFixed(2)}`;
+      } else {
+        formula = `°C = ${value} − 273.15 = ${C.toFixed(2)}\n°F = (${C.toFixed(2)} × 9/5) + 32 = ${F.toFixed(2)}`;
+      }
+      document.getElementById('formulaText').innerText = formula;
+
+      results.classList.add('show');
+    }
+
+    document.getElementById('tempValue').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') convert();
+    });
+  </script>
+
+</body>
+</html>
